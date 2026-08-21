@@ -99,6 +99,7 @@ FAISS__2_.ipynb
 
 Then place the generated faiss_store/ directory in the project root.
 
+
 # 🔗 LangChain Implementation
 
 This project uses LangChain 1.x with LCEL (LangChain Expression Language).
@@ -108,6 +109,18 @@ The RAG pipeline follows:
 Retriever → Prompt → LLM → Response
 
 It does not depend on the older RetrievalQA chain approach.
+
+## 🛠️ Tech Stack
+
+- **Python**                    – Core programming language
+- **LangChain**                 – RAG pipeline and orchestration
+- **FAISS**                     – Vector similarity search
+- **Flan-T5**                   – Language model for answer generation
+- **Hugging Face Transformers** – Model integration
+- **Flask**                     – Backend and web application
+- **HTML & CSS**                – Chat interface
+
+
 
 # 🎯 What This Project Demonstrates
  
