@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RAG QA Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Ask Your RAG Model</h2>
+        <input type="text" id="query" placeholder="Type your question..." onkeydown="if(event.key==='Enter'){ask()}">
+        <button onclick="ask()">Ask</button>
+        <div class="answer-box" id="answer">Answer will appear here...</div>
+    </div>
+
+    <script>
+        async function ask() {
+            const queryInput = document.getElementById("query");
+            const answerBox = document.getElementById("answer");
+            const query = queryInput.value.trim();
+
+            if (!query) {
+                answerBox.innerText = "Please type a question first.";
+                return;
+            }
+
+            answerBox.innerText = "Thinking...";
+
+            try {
+                const response = await fetch("/qa", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    answerBox.innerText = "Error: " + (errData.error || response.statusText);
+                    return;
+                }
+
+                const data = await response.json();
+                answerBox.innerText = data.answer;
+            } catch (err) {
+                answerBox.innerText = "Request failed: " + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
